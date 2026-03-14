@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{{ branding.COMPANY_NAME|default:"Mosiur AI Engine" }} - Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    {% if branding.FAVICON_URL %}
+    <link rel="icon" href="{{ branding.FAVICON_URL }}" type="image/x-icon">
+    {% endif %}
+    <style>
+        :root {
+            --primary: {{ branding.PRIMARY_COLOR|default:"#4285F4" }};
+            --secondary: {{ branding.SECONDARY_COLOR|default:"#1a1a2e" }};
+            --accent: {{ branding.ACCENT_COLOR|default:"#00d4ff" }};
+            --bg-dark: #0a0a1a;
+            --bg-card: #16162a;
+            --bg-card-hover: #1e1e3a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b8;
+            --text-muted: #6b6b80;
+            --border: #2a2a45;
+            --error: #ff4757;
+            --success: #2ed573;
+            --google-blue: #4285F4;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC05;
+            --google-green: #34A853;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-animation .orb:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-animation .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            bottom: -150px;
+            left: -100px;
+            animation-delay: -7s;
+        }
+
+        .bg-animation .orb:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: #7c3aed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(20px, 50px) scale(1.05); }
+        }
+
+        /* Grid pattern overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 1;
+        }
+
+        /* Main container */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+
+        /* Logo and branding */
+        .brand-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            margin-bottom: 24px;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(66, 133, 244, 0.3);
+        }
+
+        .brand-logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .brand-logo .logo-icon {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .brand-logo::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .brand-tagline {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* Login card */
+        .login-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            box-shadow:
+                0 20px 60px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255,255,255,0.05) inset;
+        }
+
+        .login-card-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-card-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .login-card-header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Google Sign-In Button */
+        .google-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px 24px;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .google-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .google-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(66, 133, 244, 0.25);
+        }
+
+        .google-btn:hover::before {
+            opacity: 0.1;
+        }
+
+        .google-btn:active {
+            transform: translateY(0);
+        }
+
+        .google-btn .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .google-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+            gap: 16px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Security features */
+        .security-features {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .security-item .icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(46, 213, 115, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .security-item .icon svg {
+            width: 16px;
+            height: 16px;
+            color: var(--success);
+        }
+
+        /* Error message */
+        .error-message {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: var(--error);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .error-message svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        .login-footer {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 20px;
+        }
+
+        .login-footer p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .login-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .login-footer a:hover {
+            color: var(--primary);
+        }
+
+        .powered-by {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .powered-by .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        .google-btn.loading .spinner {
+            display: block;
+        }
+
+        .google-btn.loading .btn-content {
+            opacity: 0.6;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 16px;
+            }
+            .login-card {
+                padding: 28px 24px;
+                border-radius: 16px;
+            }
+            .brand-name {
+                font-size: 24px;
+            }
+            .brand-logo {
+                width: 64px;
+                height: 64px;
+            }
+            .brand-logo .logo-icon {
+                font-size: 28px;
+            }
+        }
+
+        /* Config warning */
+        .config-warning {
+            background: rgba(251, 188, 5, 0.1);
+            border: 1px solid rgba(251, 188, 5, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .config-warning h3 {
+            color: var(--google-yellow);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .config-warning p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .config-warning code {
+            background: rgba(255,255,255,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <!-- Branding -->
+        <div class="brand-section">
+            <div class="brand-logo">
+                {% if branding.LOGO_URL %}
+                    <img src="{{ branding.LOGO_URL }}" alt="{{ branding.COMPANY_NAME }}">
+                {% else %}
+                    <span class="logo-icon">M</span>
+                {% endif %}
+            </div>
+            <h1 class="brand-name">{{ branding.COMPANY_NAME|default:"Mosiur AI Engine" }}</h1>
+            <p class="brand-tagline">{{ branding.TAGLINE|default:"Intelligent Server Management Platform" }}</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="login-card">
+            <div class="login-card-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to access your server control panel</p>
+            </div>
+
+            {% if error %}
+            <div class="error-message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="15" y1="9" x2="9" y2="15"/>
+                    <line x1="9" y1="9" x2="15" y2="15"/>
+                </svg>
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            {% if not configured %}
+            <div class="config-warning">
+                <h3>Setup Required</h3>
+                <p>Google OAuth is not configured yet.<br>
+                Please update <code>config.json</code> with your Google API credentials.</p>
+            </div>
+            {% else %}
+            <!-- Google Sign-In Button -->
+            <a href="/google/auth" class="google-btn" id="googleSignInBtn">
+                <div class="spinner"></div>
+                <div class="btn-content">
+                    <svg class="google-icon" viewBox="0 0 24 24">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </div>
+            </a>
+
+            <div class="divider">
+                <span>Secured by Google OAuth 2.0</span>
+            </div>
+
+            <!-- Security Features -->
+            <div class="security-features">
+                <div class="security-item">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <span>Enterprise-grade encryption & secure authentication</span>
+                </div>
+                <div class="security-item">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <span>Two-factor authentication via Google account</span>
+                </div>
+                <div class="security-item">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <span>Role-based access control for admin panel</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <p>Protected by <a href="#">{{ branding.COMPANY_NAME|default:"Mosiur AI Engine" }}</a></p>
+            <div class="powered-by">
+                <span>CyberPanel Admin</span>
+                <span class="dot"></span>
+                <span>Google OAuth 2.0</span>
+                <span class="dot"></span>
+                <span>Secure Access</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle button loading state
+        document.addEventListener('DOMContentLoaded', function() {
+            var btn = document.getElementById('googleSignInBtn');
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    btn.classList.add('loading');
+                });
+            }
+
+            // Parse URL params for error display
+            var urlParams = new URLSearchParams(window.location.search);
+            var error = urlParams.get('error');
+            if (error && !document.querySelector('.error-message')) {
+                var errorMessages = {
+                    'not_configured': 'Google OAuth is not configured. Please contact your administrator.',
+                    'no_code': 'Authentication failed. No authorization code received.',
+                    'state_mismatch': 'Security verification failed. Please try again.',
+                    'token_exchange_failed': 'Failed to verify your identity with Google. Please try again.',
+                    'no_access_token': 'Failed to obtain access token. Please try again.',
+                    'userinfo_failed': 'Failed to retrieve your profile information.',
+                    'no_email': 'No email address found in your Google account.',
+                    'unauthorized': 'Your email is not authorized to access this panel.',
+                    'account_disabled': 'Your account has been disabled. Contact your administrator.',
+                    'access_denied': 'You denied the sign-in request.'
+                };
+
+                var message = errorMessages[error] || 'An unexpected error occurred. Please try again.';
+                var email = urlParams.get('email');
+                if (email && error === 'unauthorized') {
+                    message += ' (' + email + ')';
+                }
+
+                var errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span>' + message + '</span>';
+
+                var header = document.querySelector('.login-card-header');
+                if (header) {
+                    header.after(errorDiv);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

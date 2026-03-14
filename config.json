@@ -1,0 +1,19 @@
+{
+    "GOOGLE_CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID_HERE",
+    "GOOGLE_CLIENT_SECRET": "YOUR_GOOGLE_CLIENT_SECRET_HERE",
+    "GOOGLE_REDIRECT_URI": "https://your-cyberpanel-domain:8090/google/callback",
+    "ALLOWED_EMAILS": [],
+    "ALLOWED_DOMAINS": [],
+    "ALLOW_ALL_GOOGLE_USERS": false,
+    "AUTO_CREATE_ADMIN": false,
+    "DEFAULT_ADMIN_USER": "admin",
+    "BRANDING": {
+        "COMPANY_NAME": "Mosiur AI Engine",
+        "TAGLINE": "Intelligent Server Management Platform",
+        "PRIMARY_COLOR": "#4285F4",
+        "SECONDARY_COLOR": "#1a1a2e",
+        "ACCENT_COLOR": "#00d4ff",
+        "LOGO_URL": "",
+        "FAVICON_URL": ""
+    }
+}
