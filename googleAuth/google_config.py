@@ -58,11 +58,11 @@ def allow_all_google_users():
 def get_branding():
     config = load_config()
     return config.get('BRANDING', {
-        'COMPANY_NAME': 'Mosiur AI Engine',
-        'TAGLINE': 'Intelligent Server Management Platform',
-        'PRIMARY_COLOR': '#4285F4',
-        'SECONDARY_COLOR': '#1a1a2e',
-        'ACCENT_COLOR': '#00d4ff',
+        'COMPANY_NAME': 'Sheild360',
+        'TAGLINE': 'Secure Google Login for CyberPanel',
+        'PRIMARY_COLOR': '#0f62fe',
+        'SECONDARY_COLOR': '#0d1117',
+        'ACCENT_COLOR': '#00c9ff',
         'LOGO_URL': '',
         'FAVICON_URL': '',
     })

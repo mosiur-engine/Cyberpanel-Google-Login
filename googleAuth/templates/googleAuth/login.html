@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>{{ branding.COMPANY_NAME|default:"Mosiur AI Engine" }} - Sign In</title>
+    <title>{{ branding.COMPANY_NAME|default:"Sheild360" }} - Secure Google Login</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,12 +13,12 @@
     {% endif %}
     <style>
         :root {
-            --primary: {{ branding.PRIMARY_COLOR|default:"#4285F4" }};
-            --secondary: {{ branding.SECONDARY_COLOR|default:"#1a1a2e" }};
-            --accent: {{ branding.ACCENT_COLOR|default:"#00d4ff" }};
-            --bg-dark: #0a0a1a;
-            --bg-card: #16162a;
-            --bg-card-hover: #1e1e3a;
+            --primary: {{ branding.PRIMARY_COLOR|default:"#0f62fe" }};
+            --secondary: {{ branding.SECONDARY_COLOR|default:"#0d1117" }};
+            --accent: {{ branding.ACCENT_COLOR|default:"#00c9ff" }};
+            --bg-dark: #060b14;
+            --bg-card: #0d1626;
+            --bg-card-hover: #142035;
             --text-primary: #ffffff;
             --text-secondary: #a0a0b8;
             --text-muted: #6b6b80;
@@ -481,11 +481,11 @@
                 {% if branding.LOGO_URL %}
                     <img src="{{ branding.LOGO_URL }}" alt="{{ branding.COMPANY_NAME }}">
                 {% else %}
-                    <span class="logo-icon">M</span>
+                    <svg class="logo-icon" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                 {% endif %}
             </div>
-            <h1 class="brand-name">{{ branding.COMPANY_NAME|default:"Mosiur AI Engine" }}</h1>
-            <p class="brand-tagline">{{ branding.TAGLINE|default:"Intelligent Server Management Platform" }}</p>
+            <h1 class="brand-name">{{ branding.COMPANY_NAME|default:"Sheild360" }}</h1>
+            <p class="brand-tagline">{{ branding.TAGLINE|default:"Secure Google Login for CyberPanel" }}</p>
         </div>
 
         <!-- Login Card -->
@@ -528,7 +528,7 @@
             </a>
 
             <div class="divider">
-                <span>Secured by Google OAuth 2.0</span>
+                <span>Secured by Sheild360 & Google OAuth 2.0</span>
             </div>
 
             <!-- Security Features -->
@@ -565,13 +565,13 @@
 
         <!-- Footer -->
         <div class="login-footer">
-            <p>Protected by <a href="#">{{ branding.COMPANY_NAME|default:"Mosiur AI Engine" }}</a></p>
+            <p>Protected by <a href="https://sheild360-app.vercel.app" target="_blank" rel="noopener">{{ branding.COMPANY_NAME|default:"Sheild360" }}</a></p>
             <div class="powered-by">
+                <span>Sheild360</span>
+                <span class="dot"></span>
                 <span>CyberPanel Admin</span>
                 <span class="dot"></span>
                 <span>Google OAuth 2.0</span>
-                <span class="dot"></span>
-                <span>Secure Access</span>
             </div>
         </div>
     </div>

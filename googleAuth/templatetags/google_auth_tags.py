@@ -7,13 +7,13 @@ register = template.Library()
 @register.simple_tag
 def branding_name():
     branding = get_branding()
-    return branding.get('COMPANY_NAME', 'Mosiur AI Engine')
+    return branding.get('COMPANY_NAME', 'Sheild360')
 
 
 @register.simple_tag
 def branding_tagline():
     branding = get_branding()
-    return branding.get('TAGLINE', 'Intelligent Server Management Platform')
+    return branding.get('TAGLINE', 'Secure Google Login for CyberPanel')
 
 
 @register.simple_tag

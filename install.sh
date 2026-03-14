@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-# Mosiur AI Engine - Google Sign-In Installer for CyberPanel
+# Sheild360 - Secure Google Login Installer for CyberPanel
 # ============================================================
 
 set -e
@@ -19,8 +19,8 @@ CYBERPANEL_SETTINGS="${CYBERPANEL_DIR}/CyberCP/settings.py"
 
 echo -e "${CYAN}"
 echo "╔══════════════════════════════════════════════════════════╗"
-echo "║          Mosiur AI Engine - Google Sign-In              ║"
-echo "║          CyberPanel Authentication Module               ║"
+echo "║        Sheild360 - Secure Google Login                    ║"
+echo "║        CyberPanel Authentication Module                 ║"
 echo "╚══════════════════════════════════════════════════════════╝"
 echo -e "${NC}"
 

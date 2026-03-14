@@ -1,15 +1,16 @@
-# Cyberpanel Google Login - Mosiur AI Engine
+# Sheild360 - Secure Google Login for CyberPanel
 
-Custom branded Google Sign-In authentication for CyberPanel admin panel, built for **Mosiur AI Engine**.
+Secure Google Sign-In authentication plugin for CyberPanel admin panel, powered by **[Sheild360](https://sheild360-app.vercel.app)**.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![CyberPanel](https://img.shields.io/badge/CyberPanel-Compatible-green.svg)
 ![OAuth](https://img.shields.io/badge/Google-OAuth%202.0-red.svg)
+![Sheild360](https://img.shields.io/badge/Sheild360-Secure-0f62fe.svg)
 
 ## Features
 
 - **Google OAuth 2.0** - Secure sign-in with Google accounts
-- **Custom Branded Login Page** - Modern dark theme with Mosiur AI Engine branding
+- **Sheild360 Branded Login Page** - Modern dark theme with shield security branding
 - **Email/Domain Whitelisting** - Control who can access the panel
 - **Animated UI** - Smooth animations, floating orbs, grid overlay effects
 - **Responsive Design** - Works on desktop, tablet, and mobile
@@ -79,11 +80,12 @@ Navigate to: `https://your-domain:8090/google/`
 ```json
 {
     "BRANDING": {
-        "COMPANY_NAME": "Mosiur AI Engine",
-        "TAGLINE": "Intelligent Server Management Platform",
-        "PRIMARY_COLOR": "#4285F4",
-        "SECONDARY_COLOR": "#1a1a2e",
-        "ACCENT_COLOR": "#00d4ff",
+        "COMPANY_NAME": "Sheild360",
+        "TAGLINE": "Secure Google Login for CyberPanel",
+        "PRIMARY_COLOR": "#0f62fe",
+        "SECONDARY_COLOR": "#0d1117",
+        "ACCENT_COLOR": "#00c9ff",
+        "WEBSITE_URL": "https://sheild360-app.vercel.app",
         "LOGO_URL": "",
         "FAVICON_URL": ""
     }
@@ -152,7 +154,7 @@ Cyberpanel-Google-Login/
     │   └── google_auth_tags.py
     └── templates/
         └── googleAuth/
-            └── login.html       # Custom branded login page
+            └── login.html       # Sheild360 branded login page
 ```
 
 ## Security
@@ -167,6 +169,7 @@ Cyberpanel-Google-Login/
 
 MIT License - See [LICENSE](LICENSE) for details.
 
-## Author
+## Links
 
-**Mosiur AI Engine** - [mosiur-engine](https://github.com/mosiur-engine)
+- **Sheild360**: [https://sheild360-app.vercel.app](https://sheild360-app.vercel.app)
+- **Repository**: [https://github.com/mosiur-engine/Cyberpanel-Google-Login](https://github.com/mosiur-engine/Cyberpanel-Google-Login)
