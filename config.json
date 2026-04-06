@@ -1,0 +1,20 @@
+{
+    "GOOGLE_CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID_HERE",
+    "GOOGLE_CLIENT_SECRET": "YOUR_GOOGLE_CLIENT_SECRET_HERE",
+    "GOOGLE_REDIRECT_URI": "https://your-cyberpanel-domain:8090/google/callback",
+    "ALLOWED_EMAILS": [],
+    "ALLOWED_DOMAINS": [],
+    "ALLOW_ALL_GOOGLE_USERS": false,
+    "AUTO_CREATE_ADMIN": false,
+    "DEFAULT_ADMIN_USER": "admin",
+    "BRANDING": {
+        "COMPANY_NAME": "Sheild360",
+        "TAGLINE": "Secure Google Login for CyberPanel",
+        "PRIMARY_COLOR": "#0f62fe",
+        "SECONDARY_COLOR": "#0d1117",
+        "ACCENT_COLOR": "#00c9ff",
+        "WEBSITE_URL": "https://sheild360-app.vercel.app",
+        "LOGO_URL": "",
+        "FAVICON_URL": ""
+    }
+}
